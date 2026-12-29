@@ -1,0 +1,14 @@
+{
+  "name": "ASTER 2027 — Digital Journal",
+  "short_name": "ASTER 2027",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3eee6",
+  "theme_color": "#f2ece3",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
