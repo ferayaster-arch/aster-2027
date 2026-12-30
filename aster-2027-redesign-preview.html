@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3eee6">
+<title>ASTER 2027 — Personal Space</title>
+<style>
+:root{
+ --bg:#f3eee6;--paper:#fffdf9;--paper2:#eee6db;--ink:#40372f;--muted:#887b6d;
+ --line:#e5dbcf;--accent:#9a8068;--accent2:#c9b49b;--soft:#f7f2eb;
+ --shadow:0 14px 38px #4738270d;--radius:22px;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}
+.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+.sidebar{background:#eee6db;border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}
+.brand{padding:0 12px;font:29px Georgia,serif;letter-spacing:3px}.brand b{color:var(--accent);font-weight:400}.brand small{display:block;font:9px/1.5 sans-serif;letter-spacing:2.5px;color:var(--muted);margin-top:3px}
+.nav-label{padding:0 12px;color:#a29486;font-size:9px;font-weight:700;letter-spacing:2px;margin-bottom:7px}
+nav{display:grid;gap:5px}.navbtn{border:0;background:transparent;text-align:left;padding:11px 13px;border-radius:13px;color:#796d61;display:flex;align-items:center;gap:12px;transition:.2s}
+.navbtn .ico{width:20px;text-align:center;font-size:16px}.navbtn:hover{background:#ffffff80}.navbtn.active{background:var(--ink);color:#fffaf4;box-shadow:0 7px 18px #40372f20}
+.side-bottom{margin-top:auto}.quote{background:#f8f3ec;border:1px solid var(--line);padding:16px;border-radius:17px;font:italic 14px/1.5 Georgia,serif;color:#75685b}.quote small{display:block;font:9px sans-serif;letter-spacing:1.7px;color:var(--muted);margin-top:10px}
+main{padding:28px clamp(18px,4vw,54px) 48px;max-width:1600px;width:100%;margin:auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px}.crumb{font-size:11px;letter-spacing:1.8px;color:var(--muted);text-transform:uppercase}.top-actions{display:flex;gap:8px}
+.btn,.iconbtn{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 13px}.btn.primary{background:var(--ink);color:#fffaf4;border-color:var(--ink)}.btn.soft{background:var(--paper2)}.btn:hover,.iconbtn:hover{transform:translateY(-1px)}
+.view{display:none}.view.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 34px;background:linear-gradient(115deg,#eee6db,#faf6f0);border:1px solid var(--line);border-radius:27px;box-shadow:var(--shadow);position:relative;overflow:hidden;margin-bottom:20px}
+.welcome:after{content:"✳";position:absolute;right:22%;top:-55px;font:190px Georgia,serif;color:#c9b49b25;transform:rotate(15deg)}
+.welcome-copy{position:relative;z-index:1}.eyebrow{font-size:9px;font-weight:700;letter-spacing:3px;color:var(--accent)}h1{font:clamp(35px,5vw,58px)/1.02 Georgia,serif;font-weight:400;margin:12px 0 10px;letter-spacing:-1.5px}.welcome p{margin:0;color:var(--muted);max-width:480px}
+.date-card{z-index:1;min-width:130px;text-align:center;border-left:1px solid #d8cbbb;padding-left:28px}.date-card strong{display:block;font:48px Georgia,serif}.date-card span{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 14px}.section-head h2{font:27px Georgia,serif;font-weight:400;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+.card h3{font:20px Georgia,serif;font-weight:400;margin:0 0 4px}.muted{color:var(--muted)}.small{font-size:11px}.sub{font-size:12px;color:var(--muted);margin:2px 0 14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.pill{font-size:9px;letter-spacing:1px;border-radius:30px;padding:5px 9px;background:var(--soft);color:var(--muted)}
+.progress{height:7px;background:var(--paper2);border-radius:20px;overflow:hidden;margin:13px 0}.progress i{height:100%;display:block;background:var(--accent2);border-radius:20px;width:0}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--soft);border-radius:15px;padding:14px}.stat span{font-size:9px;letter-spacing:1.4px;color:var(--muted)}.stat b{display:block;font:29px Georgia,serif;margin-top:5px}
+.task{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--accent);width:16px;height:16px}.task label{flex:1}.task.done label{text-decoration:line-through;color:var(--muted)}
+.field{width:100%;padding:11px 12px;background:#fffefa;border:1px solid var(--line);border-radius:12px;color:var(--ink);outline:none}.field:focus{border-color:var(--accent)}textarea.field{min-height:110px;resize:vertical}.form{display:flex;gap:8px;margin:12px 0}.form>*{min-width:0}
+.goal-line{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.goal-line:last-child{border:0}.goal-line span{color:var(--accent)}
+.metric{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}
+.week{height:150px;display:flex;align-items:end;justify-content:space-around;gap:10px;padding:12px 4px 0}.week-col{flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px}.week-bar{width:min(30px,70%);min-height:4px;background:#d8c6b1;border-radius:8px 8px 3px 3px}.week-col small{font-size:10px;color:var(--muted)}
+.palette-strip{display:flex;gap:5px;margin:14px 0}.palette-strip i{height:28px;flex:1;border-radius:8px}
+.view-title{font:34px Georgia,serif;font-weight:400;margin:10px 0 4px}.view-desc{color:var(--muted);margin:0 0 22px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.dayname{text-align:center;font-size:10px;color:var(--muted);padding:8px}.day{min-height:68px;background:#fffefa;border:1px solid var(--line);border-radius:11px;padding:7px;text-align:left;font-size:11px}.day.muted{opacity:.3}.day.selected{border:2px solid var(--accent);background:var(--soft)}.day.today{background:#eee6db}.day small{display:block;color:var(--accent);font-size:9px;margin-top:4px}
+.timer{text-align:center;padding:20px}.dial{width:210px;height:210px;border-radius:50%;margin:18px auto;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--progress,0%),var(--paper2) 0);position:relative}.dial:before{content:"";position:absolute;inset:10px;border-radius:50%;background:var(--paper)}.time{position:relative;font:48px Georgia,serif}.modes{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.modes button{border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:7px 12px;font-size:11px}.modes button.active{background:var(--ink);color:white}
+.entry{padding:14px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.entry h4{font:18px Georgia,serif;margin:0}.entry p{white-space:pre-wrap;color:var(--muted);margin:5px 0 0}
+.empty{color:var(--muted);font-size:12px;padding:12px 0}.footer{text-align:center;color:var(--muted);font:10px Georgia,serif;letter-spacing:2px;padding:35px 0 0}
+
+.chart-wrap{position:relative;width:100%;height:230px;margin-top:12px}
+.chart-wrap canvas{width:100%;height:100%;display:block}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:10px}
+.chart-legend span:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dot);margin-right:6px}
+.chart-empty{height:100%;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;border:1px dashed var(--line);border-radius:14px;padding:18px}
+
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{height:auto;position:relative;padding:15px;gap:13px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:24px}.nav-label,.quote{display:none}nav{display:flex;overflow:auto;padding-bottom:3px}.navbtn{white-space:nowrap;padding:9px 11px}.side-bottom{display:none}main{padding:20px 16px 40px}}
+@media(max-width:650px){.welcome{padding:22px;align-items:flex-start}.date-card{min-width:70px;padding-left:13px}.date-card strong{font-size:36px}.date-card span{font-size:8px}.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.stat-grid{gap:6px}.stat{padding:10px}.stat b{font-size:23px}.day{min-height:48px;padding:4px;font-size:10px}.topbar{margin-bottom:16px}.top-actions .btn span{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand">ASTER <b>2027</b><small>PERSONAL SPACE · LIFE JOURNAL</small></div>
+ <div><div class="nav-label">YOUR SPACE</div><nav id="nav">
+  <button class="navbtn active" data-view="home"><span class="ico">⌂</span> Overview</button>
+  <button class="navbtn" data-view="tasks"><span class="ico">☷</span> Tasks</button>
+  <button class="navbtn" data-view="calendar"><span class="ico">▦</span> Calendar</button>
+  <button class="navbtn" data-view="focus"><span class="ico">◷</span> Focus room</button>
+  <button class="navbtn" data-view="study"><span class="ico">✎</span> YKS Studio</button>
+  <button class="navbtn" data-view="journal"><span class="ico">♡</span> Journal</button>
+  <button class="navbtn" data-view="goals"><span class="ico">☆</span> Goals</button>
+  <button class="navbtn" data-view="projects"><span class="ico">✧</span> Creative desk</button>
+  <button class="navbtn" data-view="settings"><span class="ico">⚙</span> Settings</button>
+ </nav></div>
+ <div class="side-bottom"><div class="quote">“You do not have to bloom all at once.”<small>A LITTLE NOTE TO SELF</small></div></div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb" id="crumb">ASTER / OVERVIEW</div><div class="top-actions"><button class="btn soft" onclick="exportData()">⇩ <span>Yedekle</span></button><label class="btn soft" for="importFile">⇧ <span>İçe aktar</span></label><input id="importFile" type="file" accept="application/json" hidden></div></div>
+ <section class="view active" id="home">
+  <div class="welcome"><div class="welcome-copy"><div class="eyebrow">A YEAR OF GROWTH & QUIET MAGIC</div><h1>Make room<br>for your future.</h1><p>Plan with intention. Learn with curiosity. Keep the little things that make life yours.</p></div><div class="date-card"><strong id="dateDay">30</strong><span id="dateMonth">DECEMBER</span></div></div>
+  <div class="section-head"><div><h2>Good things take time.</h2><p>Your little corner of the universe.</p></div><span class="pill" id="todayLabel">TODAY</span></div>
+  <div class="grid">
+   <div class="card s8"><div class="row"><div><h3>Today's focus</h3><p class="sub">Small steps still move you forward.</p></div><span class="pill" id="taskCount">0 / 0 DONE</span></div><div class="progress"><i id="taskBar"></i></div><div id="homeTasks" class="empty">Bugün için henüz görev eklenmedi.</div><button class="btn soft" onclick="show('tasks')">Open task list →</button></div>
+   <div class="card s4"><h3>North stars</h3><p class="sub">Your 2027 intentions</p><div class="goal-line"><span>✦</span><div><b>YKS 2027</b><div class="small muted">İlk 10.000 hedefi</div></div></div><div class="goal-line"><span>✦</span><div><b>University abroad</b><div class="small muted">Burs ve başvurular</div></div></div><div class="goal-line"><span>✦</span><div><b>Creative life</b><div class="small muted">Animasyon, çizim, yazı</div></div></div></div>
+   <div class="card s4"><span class="muted small">COMPLETED TASKS</span><div class="stat"><b id="doneTotal">0</b><span>ALL-TIME CHECK-INS</span></div></div>
+   <div class="card s4"><span class="muted small">FOCUS MINUTES</span><div class="stat"><b id="focusTotal">0</b><span>POMODORO SESSIONS</span></div></div>
+   <div class="card s4"><span class="muted small">STUDY RECORDS</span><div class="stat"><b id="studyTotal">0</b><span>TYT & AYT ENTRIES</span></div></div>
+   <div class="card s7"><h3>Weekly rhythm</h3><p class="sub">A gentle reminder that consistency adds up.</p><div class="week" id="weeklyChart"></div></div>
+   <div class="card s5"><h3>Study progress</h3><p class="sub">Your latest saved TYT / AYT results.</p><div class="chart-wrap" style="height:150px"><canvas id="homeNetChart" aria-label="Dashboard net progress graph"></canvas></div><div class="small muted" id="homeChartNote"></div></div>
+   <div class="card s5"><h3>Color of the moment</h3><p class="sub">The original ASTER palette, just as it is.</p><div class="palette-strip"><i style="background:#f3eee6"></i><i style="background:#fffdf9"></i><i style="background:#eee6db"></i><i style="background:#9a8068"></i><i style="background:#40372f"></i></div><div class="small muted">Warm paper · oat · soft taupe · muted clay · cocoa</div></div>
+  </div>
+ </section>
+ <section class="view" id="tasks"><h2 class="view-title">Task manager</h2><p class="view-desc">Give your plans a place to land.</p><div class="card"><div class="form"><input class="field" id="taskInput" placeholder="Yeni görev ekle…"><select class="field" id="taskCat" style="max-width:150px"><option>YKS</option><option>Personal</option><option>Creative</option><option>University</option><option>Other</option></select><button class="btn primary" onclick="addTask()">Ekle</button></div><div id="taskList"></div></div></section>
+ <section class="view" id="calendar"><h2 class="view-title">Calendar</h2><p class="view-desc">Make space for what matters.</p><div class="card"><div class="row"><button class="btn soft" onclick="moveMonth(-1)">←</button><h3 id="monthLabel"></h3><button class="btn soft" onclick="moveMonth(1)">→</button></div><div class="calendar" id="calendarGrid"></div><div id="dayPanel" style="margin-top:15px"></div></div></section>
+ <section class="view" id="focus"><h2 class="view-title">Focus room</h2><p class="view-desc">Be present. One thing at a time.</p><div class="grid"><div class="card s7 timer"><div class="modes"><button class="active" data-mode="focus" onclick="setMode('focus')">Focus 25</button><button data-mode="short" onclick="setMode('short')">Short break 5</button><button data-mode="long" onclick="setMode('long')">Long break 15</button></div><div class="dial" id="dial"><div class="time" id="timeDisplay">25:00</div></div><div class="row" style="justify-content:center"><button class="btn primary" id="timerStart" onclick="toggleTimer()">Başlat</button><button class="btn soft" onclick="resetTimer()">Sıfırla</button></div><p class="sub" id="timerStatus">Ready when you are.</p></div><div class="card s5"><h3>Your focus rhythm</h3><p class="sub">A session at a time.</p><div class="stat-grid"><div class="stat"><span>TODAY</span><b id="todaySessions">0</b></div><div class="stat"><span>TOTAL</span><b id="allSessions">0</b></div><div class="stat"><span>MINUTES</span><b id="allMinutes">0</b></div></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label class="small muted">Focus minutes</label><input class="field" id="focusLen" type="number" min="1" max="180" value="25"><label class="small muted">Short break</label><input class="field" id="shortLen" type="number" min="1" max="60" value="5"><label class="small muted">Long break</label><input class="field" id="longLen" type="number" min="1" max="90" value="15"><button class="btn soft" style="margin-top:10px" onclick="applyTimerSettings()">Süreleri uygula</button></div></div></section>
+ <section class="view" id="study"><h2 class="view-title">YKS Studio</h2><p class="view-desc">Track the work. Notice the progress.</p><div class="grid"><div class="card s5"><h3>Log a practice result</h3><p class="sub">Keep a clear record.</p><input class="field" id="examName" placeholder="Deneme adı / ders"><div class="form"><input class="field" id="tyt" type="number" step=".25" placeholder="TYT net"><input class="field" id="ayt" type="number" step=".25" placeholder="AYT net"></div><button class="btn primary" onclick="addStudy()">Sonucu kaydet</button></div><div class="card s7"><h3>Progress overview</h3><p class="sub">Your latest records</p><div class="stat-grid"><div class="stat"><span>LATEST TYT</span><b id="lastTyt">—</b></div><div class="stat"><span>LATEST AYT</span><b id="lastAyt">—</b></div><div class="stat"><span>RECORDS</span><b id="studyCount">0</b></div></div><div id="studyHistory"></div></div>
+ <div class="card s8"><h3>Net progress</h3><p class="sub">TYT and AYT results across your saved practice exams.</p><div class="chart-wrap"><canvas id="netChart" aria-label="TYT and AYT net progress graph"></canvas></div><div class="chart-legend"><span style="--dot:#9a8068">TYT</span><span style="--dot:#c9b49b">AYT</span></div></div>
+ <div class="card s4"><h3>Study snapshot</h3><p class="sub">Your recorded results at a glance.</p><div class="chart-wrap" style="height:190px"><canvas id="studyChart" aria-label="Study record summary graph"></canvas></div><div id="studyChartNote" class="small muted"></div></div></div></section>
+ <section class="view" id="journal"><h2 class="view-title">My journal</h2><p class="view-desc">Little moments, kept.</p><div class="grid"><div class="card s8"><h3>Today's page</h3><p class="sub">A place for thoughts, memories and small wins.</p><input class="field" id="journalTitle" placeholder="Page title"><textarea class="field" id="journalText" placeholder="Dear journal…"></textarea><div class="form"><input class="field" id="journalDate" type="date"><button class="btn primary" onclick="saveJournal()">Sayfayı kaydet</button></div><div id="journalEntries"></div></div><div class="card s4"><h3>Journal notes</h3><p class="sub">A small reminder for ordinary days.</p><div class="quote">“Collect moments, not perfection.”<small>ASTER JOURNAL</small></div></div></div></section>
+ <section class="view" id="goals"><h2 class="view-title">Goals & milestones</h2><p class="view-desc">Dream · plan · grow.</p><div class="card"><div class="form"><input class="field" id="goalInput" placeholder="Yeni hedef…"><button class="btn primary" onclick="addGoal()">Hedef ekle</button></div><div id="goalList"></div></div></section>
+ <section class="view" id="projects"><h2 class="view-title">Creative desk</h2><p class="view-desc">Make something that feels like yours.</p><div class="card"><div class="form"><input class="field" id="projectInput" placeholder="Proje adı…"><select class="field" id="projectType" style="max-width:150px"><option>Writing</option><option>Animation</option><option>Art</option><option>ASTER</option><option>Other</option></select><button class="btn primary" onclick="addProject()">Ekle</button></div><div id="projectList"></div></div></section>
+ <section class="view" id="settings"><h2 class="view-title">Settings & palettes</h2><p class="view-desc">Keep your space yours.</p><div class="grid"><div class="card s6"><h3>ASTER original palette</h3><p class="sub">The warm neutral palette is preserved.</p><div class="palette-strip"><i style="background:#f3eee6"></i><i style="background:#fffdf9"></i><i style="background:#eee6db"></i><i style="background:#9a8068"></i><i style="background:#40372f"></i></div><button class="btn soft" onclick="resetPalette()">Restore original palette</button></div><div class="card s6"><h3>Data & privacy</h3><p class="sub">Your entries stay in this browser unless you export them.</p><button class="btn primary" onclick="exportData()">JSON yedeği indir</button> <label class="btn soft" for="importFile">JSON yedeği yükle</label><p class="small muted">Bu prototip verileri bu tarayıcıda saklar.</p></div></div></section>
+ <div class="footer">ASTER 2027 · GROW AT YOUR OWN PACE</div>
+</main>
+</div>
+<script>
+const KEY='aster2027_redesign_preview';
+let data=JSON.parse(localStorage.getItem(KEY)||'{"tasks":[],"goals":[],"projects":[],"study":[],"journal":[],"sessions":[]}');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('crumb').textContent='ASTER / '+id.toUpperCase();if(id==='calendar')renderCalendar();if(id==='study')drawGraphs()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-view]');if(b)show(b.dataset.view)});
+function addTask(){let v=taskInput.value.trim();if(!v)return;data.tasks.push({id:Date.now(),text:v,cat:taskCat.value,done:false});taskInput.value='';save();render()}
+function toggleTask(id){let t=data.tasks.find(x=>x.id===id);if(t){t.done=!t.done;t.completedDate=t.done?new Date().toISOString().slice(0,10):null}save();render()}
+function addGoal(){let v=goalInput.value.trim();if(!v)return;data.goals.push({text:v,done:false});goalInput.value='';save();render()}
+function addProject(){let v=projectInput.value.trim();if(!v)return;data.projects.push({text:v,type:projectType.value,done:false});projectInput.value='';save();render()}
+function addStudy(){let name=examName.value.trim()||'Deneme';let t=tyt.value,a=ayt.value;if(t===''&&a==='')return;data.study.unshift({name,tyt:t,ayt:a,date:new Date().toLocaleDateString('tr-TR')});examName.value=tyt.value=ayt.value='';save();render()}
+function saveJournal(){let title=journalTitle.value.trim()||'Untitled page',body=journalText.value.trim();if(!body)return;data.journal.unshift({title,body,date:journalDate.value||new Date().toISOString().slice(0,10)});journalTitle.value=journalText.value='';save();render()}
+function render(){let done=data.tasks.filter(x=>x.done).length,total=data.tasks.length;taskCount.textContent=`${done} / ${total} DONE`;taskBar.style.width=(total?done/total*100:0)+'%';doneTotal.textContent=done;focusTotal.textContent=data.sessions.reduce((a,x)=>a+x.minutes,0);studyTotal.textContent=data.study.length;
+const taskHTML=(items)=>items.length?items.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><label>${esc(t.text)}</label><span class="pill">${esc(t.cat)}</span></div>`).join(''):'<div class="empty">Henüz bir kayıt yok.</div>';
+homeTasks.innerHTML=taskHTML(data.tasks.slice(0,4));taskList.innerHTML=taskHTML(data.tasks);
+goalList.innerHTML=data.goals.length?data.goals.map((g,i)=>`<div class="metric"><span>${esc(g.text)}</span><button class="btn tiny" onclick="data.goals.splice(${i},1);save();render()">Kaldır</button></div>`).join(''):'<div class="empty">Henüz hedef eklenmedi.</div>';
+projectList.innerHTML=data.projects.length?data.projects.map((p,i)=>`<div class="metric"><span><b>${esc(p.text)}</b> <span class="pill">${esc(p.type)}</span></span><button class="btn tiny" onclick="data.projects.splice(${i},1);save();render()">Kaldır</button></div>`).join(''):'<div class="empty">Yaratıcı projelerin burada görünecek.</div>';
+studyCount.textContent=data.study.length;lastTyt.textContent=data.study[0]?.tyt||'—';lastAyt.textContent=data.study[0]?.ayt||'—';studyHistory.innerHTML=data.study.length?data.study.map(s=>`<div class="entry"><div class="row"><h4>${esc(s.name)}</h4><span class="small muted">${esc(s.date)}</span></div><div class="small muted">TYT ${esc(s.tyt||'—')} · AYT ${esc(s.ayt||'—')}</div></div>`).join(''):'<div class="empty">Deneme kayıtların burada listelenecek.</div>';
+journalEntries.innerHTML=data.journal.length?data.journal.map(j=>`<div class="entry"><div class="row"><h4>${esc(j.title)}</h4><span class="small muted">${esc(j.date)}</span></div><p>${esc(j.body)}</p></div>`).join(''):'<div class="empty">İlk sayfanı yazdığında burada görünecek.</div>';
+let days=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];let now=new Date();let monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));let counts=days.map((_,i)=>{let d=new Date(monday);d.setDate(monday.getDate()+i);let key=d.toISOString().slice(0,10);return data.tasks.filter(t=>t.done&&t.completedDate===key).length});let max=Math.max(1,...counts);weeklyChart.innerHTML=days.map((d,i)=>`<div class="week-col"><div class="week-bar" style="height:${Math.max(4,counts[i]/max*100)}%"></div><small>${d}</small></div>`).join('');
+todaySessions.textContent=data.sessions.filter(s=>s.date===new Date().toISOString().slice(0,10)).length;allSessions.textContent=data.sessions.length;allMinutes.textContent=data.sessions.reduce((a,s)=>a+s.minutes,0);
+drawGraphs();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let month=new Date(2027,0,1),selectedDay='2027-01-01';
+function renderCalendar(){let y=month.getFullYear(),m=month.getMonth();monthLabel.textContent=month.toLocaleDateString('tr-TR',{month:'long',year:'numeric'});let first=(new Date(y,m,1).getDay()+6)%7,last=new Date(y,m+1,0).getDate();let names=['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'];calendarGrid.innerHTML=names.map(n=>`<div class="dayname">${n}</div>`).join('');for(let i=0;i<first;i++)calendarGrid.innerHTML+='<div></div>';for(let d=1;d<=last;d++){let key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;calendarGrid.innerHTML+=`<button class="day ${selectedDay===key?'selected':''}" onclick="selectedDay='${key}';renderCalendar()">${d}</button>`}dayPanel.innerHTML=`<div class="pill">${selectedDay}</div><p class="small muted">Bu tarih için planlarını görevler bölümünde takip edebilirsin.</p>`}
+function moveMonth(n){month.setMonth(month.getMonth()+n);renderCalendar()}
+const lengths={focus:25,short:5,long:15};let mode='focus',remaining=1500,interval=null;
+function setMode(m){mode=m;remaining=(lengths[m]||25)*60;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));drawTimer()}
+function drawTimer(){timeDisplay.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');dial.style.setProperty('--progress',((1-remaining/(lengths[mode]*60))*100)+'%')}
+function toggleTimer(){if(interval){clearInterval(interval);interval=null;timerStart.textContent='Devam et';return}timerStart.textContent='Duraklat';interval=setInterval(()=>{remaining--;drawTimer();if(remaining<=0){clearInterval(interval);interval=null;timerStart.textContent='Başlat';if(mode==='focus'){data.sessions.push({minutes:lengths.focus,date:new Date().toISOString().slice(0,10)});save();render()}timerStatus.textContent='Oturum tamamlandı. Güzel iş!';setMode(mode==='focus'?'short':'focus')}},1000)}
+function resetTimer(){if(interval)clearInterval(interval);interval=null;remaining=lengths[mode]*60;timerStart.textContent='Başlat';drawTimer()}
+function applyTimerSettings(){lengths.focus=Math.max(1,Math.min(180,+focusLen.value||25));lengths.short=Math.max(1,Math.min(60,+shortLen.value||5));lengths.long=Math.max(1,Math.min(90,+longLen.value||15));resetTimer()}
+
+function drawLineChart(canvasId, records, compact=false){
+ const c=document.getElementById(canvasId);if(!c)return;
+ const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),w=Math.max(260,rect.width),h=Math.max(130,rect.height),ratio=window.devicePixelRatio||1;
+ c.width=w*ratio;c.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
+ const valid=records.filter(r=>r.tyt!==''||r.ayt!=='');
+ if(!valid.length){ctx.fillStyle='#887b6d';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('Grafiği görmek için deneme sonucu ekle.',w/2,h/2);return}
+ const pad={l:compact?8:30,r:12,t:12,b:compact?8:25},pw=w-pad.l-pad.r,ph=h-pad.t-pad.b;
+ const vals=valid.flatMap(r=>[r.tyt,r.ayt].filter(v=>v!==''&&Number.isFinite(Number(v))).map(Number));
+ const top=Math.max(10,Math.ceil(Math.max(...vals,1)/5)*5);
+ ctx.strokeStyle='#e5dbcf';ctx.lineWidth=1;ctx.fillStyle='#887b6d';ctx.font='10px sans-serif';ctx.textAlign='right';
+ for(let i=0;i<=4;i++){let y=pad.t+ph*i/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();if(!compact)ctx.fillText(String(Math.round(top*(1-i/4))),pad.l-7,y+3)}
+ const series=[{key:'tyt',color:'#9a8068'},{key:'ayt',color:'#c9b49b'}];
+ series.forEach(s=>{ctx.beginPath();ctx.strokeStyle=s.color;ctx.lineWidth=2.5;let started=false;valid.forEach((r,i)=>{let v=r[s.key];if(v===''||!Number.isFinite(Number(v)))return;let x=pad.l+(valid.length===1?pw/2:i*pw/(valid.length-1)),y=pad.t+ph-(Number(v)/top)*ph;if(!started){ctx.moveTo(x,y);started=true}else ctx.lineTo(x,y)});ctx.stroke();
+ valid.forEach((r,i)=>{let v=r[s.key];if(v===''||!Number.isFinite(Number(v)))return;let x=pad.l+(valid.length===1?pw/2:i*pw/(valid.length-1)),y=pad.t+ph-(Number(v)/top)*ph;ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fillStyle=s.color;ctx.fill()})});
+ if(!compact){ctx.textAlign='center';ctx.fillStyle='#887b6d';valid.forEach((r,i)=>{let x=pad.l+(valid.length===1?pw/2:i*pw/(valid.length-1));ctx.fillText(String(i+1),x,h-6)})}
+}
+function drawStudyDonut(){
+ const c=document.getElementById('studyChart');if(!c)return;const ctx=c.getContext('2d'),rect=c.getBoundingClientRect(),w=Math.max(160,rect.width),h=Math.max(140,rect.height),ratio=window.devicePixelRatio||1;c.width=w*ratio;c.height=h*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);
+ const t=data.study.filter(x=>x.tyt!=='').length,a=data.study.filter(x=>x.ayt!=='').length,total=t+a,cx=w/2,cy=h/2,r=Math.min(w,h)*.35;
+ ctx.clearRect(0,0,w,h);if(!total){ctx.fillStyle='#887b6d';ctx.font='12px sans-serif';ctx.textAlign='center';ctx.fillText('Henüz veri yok',cx,cy);studyChartNote.textContent='TYT veya AYT sonucu eklediğinde grafik oluşacak.';return}
+ let start=-Math.PI/2;[[t,'#9a8068'],[a,'#c9b49b']].forEach(([v,col])=>{if(!v)return;let end=start+v/total*Math.PI*2;ctx.beginPath();ctx.arc(cx,cy,r,start,end);ctx.arc(cx,cy,r*.62,end,start,true);ctx.closePath();ctx.fillStyle=col;ctx.fill();start=end});
+ ctx.fillStyle='#40372f';ctx.font='22px Georgia';ctx.textAlign='center';ctx.fillText(String(data.study.length),cx,cy+5);ctx.fillStyle='#887b6d';ctx.font='9px sans-serif';ctx.fillText('DENEME',cx,cy+20);
+ studyChartNote.textContent=`TYT kayıtlı: ${t} · AYT kayıtlı: ${a}`;
+}
+function drawGraphs(){drawLineChart('netChart',data.study.slice().reverse());drawLineChart('homeNetChart',data.study.slice().reverse(),true);drawStudyDonut()}
+window.addEventListener('resize',()=>{if(document.getElementById('study').classList.contains('active'))drawGraphs()});
+
+function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='aster-2027-backup.json';a.click();URL.revokeObjectURL(a.href)}
+importFile.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);data={tasks:x.tasks||[],goals:x.goals||[],projects:x.projects||[],study:x.study||[],journal:x.journal||[],sessions:x.sessions||[]};save();render()}catch{alert('Yedek dosyası okunamadı.')} };r.readAsText(f)});
+function resetPalette(){document.documentElement.style.cssText='';}
+function initDate(){let d=new Date();dateDay.textContent=d.getDate();dateMonth.textContent=d.toLocaleDateString('en-US',{month:'long'}).toUpperCase();todayLabel.textContent=d.toLocaleDateString('tr-TR',{weekday:'long',day:'numeric',month:'long'});journalDate.value=d.toISOString().slice(0,10)}
+initDate();render();drawTimer();
+</script>
+</body></html>
